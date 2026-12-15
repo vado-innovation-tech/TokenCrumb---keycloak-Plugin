@@ -101,6 +101,22 @@ cp target/tokencrumb-keycloak-plugin.jar /opt/keycloak/providers/
 No root key exists out of the box: until one is provisioned, both endpoints return
 `503 biscuit_unavailable`. See [Key management](#key-management).
 
+### Keycloak image
+
+Each release publishes `ghcr.io/vado-innovation-tech/tokencrumb-keycloak:<version>` (also
+`<version>-kc<keycloak version>`, and `latest` for stable releases), for linux/amd64 and
+linux/arm64: Keycloak with the provider, built ahead of time for PostgreSQL with health and
+metrics enabled. Run it with `start --optimized` (the default command) and the usual runtime
+options (`KC_HOSTNAME`, `KC_DB_URL`, `KC_DB_USERNAME`, `KC_DB_PASSWORD`…). To build it locally:
+
+```bash
+./mvnw -DskipITs package
+docker build -f deploy/keycloak/Dockerfile -t tokencrumb-keycloak target
+```
+
+The release also attaches `tokencrumb-keycloak-plugin.jar` and its `.sha256` to the
+GitHub release, for an existing Keycloak.
+
 ### docker compose demo
 
 ```bash
