@@ -6,6 +6,13 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this proj
 
 ## [Unreleased]
 
+### Release
+
+- **Release workflow.** A `v*` tag runs the full build with integration tests, attaches the JAR
+  and its SHA-256 to a GitHub release, and publishes the Keycloak image with the provider
+  (`ghcr.io/vado-innovation-tech/tokencrumb-keycloak`, linux/amd64 and linux/arm64) built from
+  `deploy/keycloak/Dockerfile`.
+
 ## [0.1.1] — 2026-10-29
 
 ### Fixed
