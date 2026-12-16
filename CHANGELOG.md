@@ -6,6 +6,8 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this proj
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-12-16
+
 ### Release
 
 - **Release workflow.** A `v*` tag runs the full build with integration tests, attaches the JAR
@@ -108,6 +110,7 @@ Initial release.
   computation saturates instead of overflowing.
 - Error responses never include internal details; they are only written to the server logs.
 
-[Unreleased]: https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/releases/tag/v0.1.0
