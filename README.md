@@ -1,6 +1,5 @@
 # TokenCrumb — Keycloak Plugin
 
-[![CI](https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/vado-innovation-tech/TokenCrumb---keycloak-Plugin/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Keycloak 26.4.7](https://img.shields.io/badge/Keycloak-26.4.7-4d4d4d.svg)](https://www.keycloak.org/)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://adoptium.net/)
@@ -103,7 +102,8 @@ No root key exists out of the box: until one is provisioned, both endpoints retu
 
 ### Keycloak image
 
-Each release publishes `ghcr.io/vado-innovation-tech/tokencrumb-keycloak:<version>` (also
+Each release publishes `registry.vado-innovation.tech/tokencrumb/tokencrumb-keycloak:<version>`
+(public Harbor project, no login needed) (also
 `<version>-kc<keycloak version>`, and `latest` for stable releases), for linux/amd64 and
 linux/arm64: Keycloak with the provider, built ahead of time for PostgreSQL with health and
 metrics enabled. Run it with `start --optimized` (the default command) and the usual runtime
@@ -114,8 +114,19 @@ options (`KC_HOSTNAME`, `KC_DB_URL`, `KC_DB_USERNAME`, `KC_DB_PASSWORD`…). To 
 docker build -f deploy/keycloak/Dockerfile -t tokencrumb-keycloak target
 ```
 
-The release also attaches `tokencrumb-keycloak-plugin.jar` and its `.sha256` to the
-GitHub release, for an existing Keycloak.
+For an existing Keycloak, build the JAR from the release tag (`./mvnw -DskipITs package`) or
+copy it out of the image (`/opt/keycloak/providers/tokencrumb-keycloak-plugin.jar`).
+
+### Checks and releases
+
+There is no CI on GitHub: the repository holds the code only. Checks and releases run on the
+maintainer's machine:
+
+- `scripts/ci.sh` runs what CI used to run: build, unit tests, Testcontainers integration tests
+  (Docker required) and the Keycloak image build. Run it before every push.
+- A release is a `vX.Y.Z` tag matching `pom.xml`. The image is then built from that tag, checked
+  and pushed to the VADO Harbor (`registry.vado-innovation.tech/tokencrumb`) by the release tooling
+  kept outside this repository.
 
 ### docker compose demo
 

@@ -6,6 +6,13 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this proj
 
 ## [Unreleased]
 
+### Release
+
+- **No CI on GitHub any more.** The GitHub workflows are removed: `scripts/ci.sh` runs the same
+  checks locally, and the Keycloak image is published to the VADO Harbor
+  (`registry.vado-innovation.tech/tokencrumb/tokencrumb-keycloak`, public) instead of GHCR. From
+  0.1.2 on, images are only on Harbor.
+
 ## [0.1.2] — 2026-12-16
 
 ### Release
